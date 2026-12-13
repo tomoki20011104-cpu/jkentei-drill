@@ -1,6 +1,6 @@
 // オフライン対応（Service Worker）。アプリの静的ファイルを端末に保存し、通信がなくても動かす。
 // ファイルを変えたら VERSION を上げる。
-const VERSION = 'v3-2026-12-13';
+const VERSION = 'v4-2026-12-13';
 const CACHE = `jkentei-${VERSION}`;
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './css/app.css',

@@ -8,6 +8,25 @@ const HIRA = /^[ぁ-ゟ]*$/;
 const SOURCE_URL = 'https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/okurikana/index.html';
 const BASE_TIME = Date.parse('2026-12-13T00:00:00Z');
 
+// 本番（日本語検定1級）の設問の言い回しに合わせた指示文。これを持つ問題が「本番形式」になる
+export const INST_CHOICE = '＿＿部分を漢字と送り仮名で書いたものとして、最も適切なものを選んで、番号で答えてください。（「送り仮名の付け方」の本則による。例外の語は示された形で答える）';
+export const INST_TF = '＿＿部分の表記が、「送り仮名の付け方」の本則（例外の語は示された形）に合っている場合には○を、合っていない場合には×を選んでください。';
+
+/** 本番形式の○×問題。半分ほどは正しい形、残りは誤りの形を見せる */
+function tfItem(id, base, w, r, wrongs, key, explanation) {
+  const showRight = !wrongs.length || hash(key + 'tf') % 2 === 0;
+  const shown = showRight ? w : wrongs[hash(key + 'w') % wrongs.length];
+  return {
+    id,
+    ...base,
+    format: 'truefalse',
+    instruction: INST_TF,
+    prompt: `[[${shown}]]（${r}）`,
+    answer: showRight ? '○' : '×',
+    explanation: `${showRight ? '適切。' : `適切でない。本則どおりの表記は「${w}」。`}\n${explanation}`,
+  };
+}
+
 export function hash(s) {
   let h = 2166136261;
   for (const ch of s) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;
@@ -97,15 +116,19 @@ export function build() {
       const key = `${w}-${r}`;
       const ds = singleDistractors(w, r, exclude, { noun: ['通則3', '通則4', '付表'].includes(g.rule) || w.length === 1 });
       if (ds.length >= 1) {
+        // 選択肢が4つそろう語は本番と同じ4択、そろわない語は学習用の問題にする
+        const exam = ds.length >= 3;
         out.push({
           id: `oku-${key}-choice`,
           ...common(g.rule, g.kind, g.sub),
           format: 'choice',
-          prompt: `「${r}」を、「送り仮名の付け方」の本則（例外の語は示された形）どおりに書いたものはどれ？`,
+          ...(exam ? { instruction: INST_CHOICE } : {}),
+          prompt: exam ? `[[${r}]]` : `「${r}」を、「送り仮名の付け方」の本則（例外の語は示された形）どおりに書いたものはどれ？`,
           choices: order([w, ...ds], key),
           answer: w,
           explanation,
         });
+        out.push(tfItem(`oku-${key}-tf`, common(g.rule, g.kind, g.sub), w, r, ds, key, explanation));
       }
       const label = `${g.rule} ${g.kind}`;
       out.push({
@@ -143,23 +166,28 @@ export function build() {
       const wrong = variants.filter((v) => v !== x.w);
       if (variants.length >= 3) {
         const ds = rule === '通則7' ? wrong : wrong.filter((v) => !allowForms.has(v)).concat(wrong.filter((v) => allowForms.has(v)));
+        const exam = ds.length >= 3;
         out.push({
           id: `oku-${key}-choice`,
           ...common(rule, kind, sub),
           format: 'choice',
-          prompt: `「${x.r}」を、「送り仮名の付け方」の本則どおりに書いたものはどれ？`,
+          ...(exam ? { instruction: INST_CHOICE } : {}),
+          prompt: exam ? `[[${x.r}]]` : `「${x.r}」を、「送り仮名の付け方」の本則どおりに書いたものはどれ？`,
           choices: order([x.w, ...ds.slice(0, 3)], key),
           answer: x.w,
           explanation,
         });
+        // 許容の形は「合っていない」とは言えないので、○×の誤りの形には使わない
+        out.push(tfItem(`oku-${key}-tf`, common(rule, kind, sub), x.w, x.r, ds.filter((v) => !allowForms.has(v)), key, explanation));
       } else {
         out.push({
           id: `oku-${key}-tf`,
           ...common(rule, kind, sub),
           format: 'truefalse',
-          prompt: `「${x.r}」を「${wrong[0]}」と書くのは、「送り仮名の付け方」の本則どおりである。`,
+          instruction: INST_TF,
+          prompt: `[[${wrong[0]}]]（${x.r}）`,
           answer: '×',
-          explanation: `本則どおりの表記は「${x.w}」。\n${explanation}`,
+          explanation: `適切でない。本則どおりの表記は「${x.w}」。\n${explanation}`,
         });
       }
       out.push({

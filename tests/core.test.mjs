@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { nextReview, buildQueue, addDays, judge, countQueue } from '../app/js/srs.js';
 import { domainAccuracy, studySummary, topWrongTags } from '../app/js/stats.js';
-import { validateQuestion, questionsFromCSV, questionsFromJSON, mergeBundled, renderRuby, parseCSV } from '../app/js/io.js';
+import { validateQuestion, questionsFromCSV, questionsFromJSON, mergeBundled, renderRuby, renderText, plainText, circled, parseCSV } from '../app/js/io.js';
 
 const T = '2026-12-13';
 
@@ -117,3 +117,54 @@ for (const [name, path] of [['同梱の送り仮名問題', '../app/data/okuriga
     }
   });
 }
+
+test('二つ選ぶ問題: 正答の二つをそろえたときだけ正解', () => {
+  const q = { format: 'multi', choices: ['a', 'b', 'c', 'd'], answers: ['a', 'c'], answer: 'a|c' };
+  assert.ok(judge(q, ['c', 'a']));
+  assert.ok(!judge(q, ['a']));
+  assert.ok(!judge(q, ['a', 'b']));
+  assert.ok(!judge(q, ['a', 'b', 'c']));
+  assert.deepEqual(validateQuestion({ id: 'x', domain: 'bunpo', format: 'multi', prompt: 'p', choices: ['a', 'b', 'c', 'd'], answer: 'a|e' }), ['正答が choices に含まれていません']);
+  const csv = questionsFromCSV('id,domain,format,instruction,prompt,choices,answer\nm1,bunpo,multi,二つ選ぶ,p,a|b|c|d,a|d\n');
+  assert.deepEqual(csv.errors, []);
+  assert.deepEqual(csv.questions[0].answers, ['a', 'd']);
+  assert.equal(csv.questions[0].instruction, '二つ選ぶ');
+});
+
+test('誤字訂正の答えは「誤→正」の矢印の書き方を問わない', () => {
+  const q = { format: 'input', answer: '対→体', accept: [] };
+  for (const a of ['対→体', '対➡体', '対->体', '対 体', '対体']) assert.ok(judge(q, a), a);
+  assert.ok(!judge(q, '体'));
+});
+
+test('傍線部 [[ ]] と空欄（　）の表示', () => {
+  assert.equal(renderText('契約に[[瑕疵]]がある'), '契約に<u class="bou">瑕疵</u>がある');
+  assert.equal(renderText('席を外して（　　）。'), '席を外して<span class="blank">（　　）</span>。');
+  assert.equal(renderText('（取引先に）'), '（取引先に）');
+  assert.equal(plainText('[[瑕疵]]'), '瑕疵');
+  assert.equal(circled(0) + circled(3), '①④');
+});
+
+test('本番形式のみの絞り込み: 指示文のある問題と弱点ノートだけ出す', () => {
+  const qs = [
+    { id: 'exam', domain: 'goi', instruction: '番号で答えてください。', tags: [] },
+    { id: 'study', domain: 'goi', instruction: '', tags: [] },
+    { id: 'weak', domain: 'goi', origin: 'weaknote', tags: [] },
+  ];
+  assert.deepEqual(buildQueue(qs, [], T, { exam: true }).map((q) => q.id).sort(), ['exam', 'weak']);
+  assert.equal(buildQueue(qs, [], T, { exam: false }).length, 3);
+});
+
+test('本番形式の問題: 択一は4択、二つ選ぶ問題は4つから2つ', () => {
+  for (const path of ['../app/data/okurigana.json', '../import/ai-starter.json']) {
+    const { questions } = questionsFromJSON(readFileSync(new URL(path, import.meta.url), 'utf8'));
+    for (const q of questions.filter((x) => x.instruction)) {
+      if (q.format === 'choice') assert.equal(q.choices.length, 4, q.id);
+      if (q.format === 'multi') { assert.equal(q.choices.length, 4, q.id); assert.equal(q.answers.length, 2, q.id); }
+      if (/＿＿部分/.test(q.instruction)) assert.match(q.prompt, /\[\[.+\]\]/, `${q.id} に傍線部がない`);
+      if (/（　　）に入る|（　　）の部分/.test(q.instruction)) assert.match(q.prompt, /（　　）/, `${q.id} に空欄がない`);
+    }
+  }
+  const ai = JSON.parse(readFileSync(new URL('../import/ai-starter.json', import.meta.url), 'utf8')).questions;
+  assert.ok(ai.every((q) => q.instruction), 'AI作成の問題はすべて本番形式');
+});

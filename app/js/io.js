@@ -1,6 +1,6 @@
 // 問題データの検証、CSV/JSONの取り込み、バックアップの書き出し（F1・F8）。純粋関数。
 export const DOMAIN_IDS = ['keigo', 'bunpo', 'goi', 'imi', 'hyoki', 'kanji'];
-export const FORMATS = ['choice', 'truefalse', 'input', 'card'];
+export const FORMATS = ['choice', 'multi', 'truefalse', 'input', 'card'];
 export const ORIGINS = ['kokuji', 'ai', 'user', 'weaknote'];
 export const BACKUP_FORMAT = 'jkentei-backup';
 export const BACKUP_VERSION = 1;
@@ -19,15 +19,30 @@ export function validateQuestion(q) {
     else if (!q.choices.includes(q.answer)) e.push('answer が choices に含まれていません');
     else if (new Set(q.choices).size !== q.choices.length) e.push('choices に重複があります');
   }
+  if (q.format === 'multi') {
+    const ans = answersOf(q);
+    if (!Array.isArray(q.choices) || q.choices.length < 3) e.push('choices は3つ以上必要です');
+    else if (new Set(q.choices).size !== q.choices.length) e.push('choices に重複があります');
+    else if (ans.length < 2) e.push('二つ以上選ぶ問題の正答は2つ以上必要です（「|」区切り）');
+    else if (!ans.every((a) => q.choices.includes(a))) e.push('正答が choices に含まれていません');
+  }
+  if (q.instruction !== undefined && typeof q.instruction !== 'string') e.push('instruction は文字列です');
   if (q.format === 'truefalse' && !['○', '×'].includes(q.answer)) e.push('正誤問題の answer は ○ か × です');
   if (q.origin && !ORIGINS.includes(q.origin)) e.push(`origin が不正です: ${q.origin}`);
   if (q.tags && !Array.isArray(q.tags)) e.push('tags は配列です');
   return e;
 }
 
+/** 二つ以上選ぶ問題（multi）の正答の配列。answers が無ければ answer を「|」で区切る */
+export function answersOf(q) {
+  if (Array.isArray(q.answers) && q.answers.length) return q.answers;
+  return String(q.answer ?? '').split(/[|｜]/).map((x) => x.trim()).filter(Boolean);
+}
+
 /** 欠けている項目を既定値で埋める */
 export function normalizeQuestion(q, now = new Date().toISOString()) {
-  return {
+  const out = {
+    instruction: '',
     subcategory: '',
     choices: [],
     accept: [],
@@ -40,6 +55,11 @@ export function normalizeQuestion(q, now = new Date().toISOString()) {
     updated_at: now,
     ...q,
   };
+  if (out.format === 'multi') {
+    out.answers = answersOf(out);
+    out.answer = out.answers.join('|');
+  }
+  return out;
 }
 
 // --- CSV ---
@@ -67,9 +87,9 @@ export function parseCSV(text) {
   return rows.filter((r) => r.some((x) => x.trim() !== ''));
 }
 
-export const CSV_COLUMNS = ['id', 'domain', 'subcategory', 'format', 'prompt', 'choices', 'answer', 'accept', 'explanation', 'source', 'tags', 'needs_review'];
+export const CSV_COLUMNS = ['id', 'domain', 'subcategory', 'format', 'instruction', 'prompt', 'choices', 'answer', 'accept', 'explanation', 'source', 'tags', 'needs_review'];
 
-/** CSV → 問題の配列。choices / accept / tags は「|」区切り */
+/** CSV → 問題の配列。choices / accept / tags と、二つ選ぶ問題の answer は「|」区切り */
 export function questionsFromCSV(text) {
   const [header, ...rows] = parseCSV(text);
   if (!header) return { questions: [], errors: ['空のファイルです'] };
@@ -84,6 +104,7 @@ export function questionsFromCSV(text) {
       domain: v('domain'),
       subcategory: v('subcategory'),
       format: v('format') || 'choice',
+      instruction: v('instruction'),
       prompt: v('prompt'),
       choices: list(v('choices')),
       answer: v('answer'),
@@ -150,3 +171,20 @@ export function renderRuby(text) {
     .replace(/([一-鿿々〆々〆ヶ]+)《([^》]+)》/g, '<ruby>$1<rt>$2</rt></ruby>');
 }
 export { esc };
+
+/**
+ * 問題文の表示用。ルビに加えて、本番の問題用紙と同じ記号を見分けやすくする。
+ * - [[語]] … 傍線部（＿＿部分）。下線を引いて表示する
+ * - （　）や（ ア ）… 答えを入れる空欄。色を付けて表示する
+ */
+export function renderText(text) {
+  return renderRuby(text)
+    .replace(/\[\[(.+?)\]\]/g, '<u class="bou">$1</u>')
+    .replace(/（[　 ]*[ア-オ]?[　 ]*）/g, (m) => (m.length > 2 ? `<span class="blank">${m}</span>` : m));
+}
+
+/** 本番の問題用紙と同じ丸数字（①〜⑳） */
+export const circled = (i) => String.fromCharCode(0x2460 + i);
+
+/** 傍線部の記法を外した文（一覧の表示用） */
+export const plainText = (text) => String(text ?? '').replace(/\[\[(.+?)\]\]/g, '$1');
