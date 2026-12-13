@@ -1,10 +1,10 @@
 // オフライン対応（Service Worker）。アプリの静的ファイルを端末に保存し、通信がなくても動かす。
 // ファイルを変えたら VERSION を上げる。
-const VERSION = 'v4-2026-12-13';
+const VERSION = 'v5-2026-12-13';
 const CACHE = `jkentei-${VERSION}`;
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
-  './js/app.js', './js/db.js', './js/srs.js', './js/stats.js', './js/io.js',
+  './js/app.js', './js/db.js', './js/srs.js', './js/stats.js', './js/io.js', './js/texts.js',
   './data/okurigana.json', './icons/icon.svg', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
 ];
 

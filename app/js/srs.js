@@ -115,3 +115,16 @@ export function judge(q, given) {
   }
   return normalizeAnswer(given) === normalizeAnswer(q.answer);
 }
+
+/**
+ * テキスト画面の「関連問題を解く」用の出題キュー。
+ * 条件に合う問題のうち、復習日が来た問題・新しい問題を先に、足りなければ残りを混ぜて limit 問にする。
+ * match: 問題を受け取って true/false を返す関数
+ */
+export function buildPractice(questions, reviews, today, match, { limit = 10, exam = false, shuffle = (a) => a } = {}) {
+  const pool = questions.filter((q) => !q.archived && match(q) && (!exam || q.instruction || q.origin === 'weaknote'));
+  const first = buildQueue(pool, reviews, today, { limit });
+  const used = new Set(first.map((q) => q.id));
+  const rest = shuffle(pool.filter((q) => !used.has(q.id)));
+  return [...first, ...rest].slice(0, limit);
+}
