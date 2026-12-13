@@ -46,8 +46,13 @@ label.check input { flex: none; min-height: auto; width: 20px; height: 20px; }
 .progress > i { display: block; height: 100%; background: var(--accent); }
 .prompt { font-family: var(--q-font); font-size: 1.25rem; line-height: 1.9; white-space: pre-wrap; }
 .prompt ruby rt { font-size: .55em; }
+.instruction { font-size: .92rem; line-height: 1.7; color: var(--muted); border-bottom: 1px dashed var(--line); padding-bottom: 8px; margin-bottom: 10px; white-space: pre-wrap; }
+u.bou { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; text-decoration-color: var(--accent); }
+.blank { color: var(--accent); font-weight: 700; }
+.choices button .num { flex: none; width: 1.6em; color: var(--muted); font-family: var(--ui-font); }
+.choices button.picked { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
 .choices { display: flex; flex-direction: column; gap: 10px; }
-.choices button { font-family: var(--q-font); font-size: 1.2rem; justify-content: flex-start; text-align: left; min-height: 56px; }
+.choices button { font-family: var(--q-font); font-size: 1.2rem; justify-content: flex-start; text-align: left; min-height: 56px; gap: 6px; }
 .choices button.correct { border: 2px solid var(--ok); color: var(--ok); font-weight: 700; }
 .choices button.wrong { border: 2px solid var(--ng); color: var(--ng); text-decoration: line-through; }
 .tf { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

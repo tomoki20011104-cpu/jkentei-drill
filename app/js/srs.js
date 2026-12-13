@@ -45,8 +45,10 @@ export function nextReview(prev, questionId, result, today, intervals = DEFAULT_
 }
 
 /** 出題の絞り込み条件に合うか */
-export function matchesFilter(q, { domain, tag } = {}) {
+export function matchesFilter(q, { domain, tag, exam } = {}) {
   if (domain && q.domain !== domain) return false;
+  // 本番形式のみ: 本番と同じ設問の指示文を持つ問題に絞る（自分で登録した弱点ノートは常に出す）
+  if (exam && !q.instruction && q.origin !== 'weaknote') return false;
   if (tag && !(q.tags || []).includes(tag)) return false;
   return true;
 }
@@ -55,12 +57,12 @@ export function matchesFilter(q, { domain, tag } = {}) {
  * 「今日の復習」の出題キューを作る。
  * 順番: 復習日が来た問題（予定日の古い順）→ 新しい問題（弱点ノート優先、作成日順）
  */
-export function buildQueue(questions, reviews, today, { limit = 10, domain, tag } = {}) {
+export function buildQueue(questions, reviews, today, { limit = 10, domain, tag, exam } = {}) {
   const byId = reviews instanceof Map ? reviews : new Map(reviews.map((r) => [r.questionId, r]));
   const due = [];
   const fresh = [];
   for (const q of questions) {
-    if (q.archived || !matchesFilter(q, { domain, tag })) continue;
+    if (q.archived || !matchesFilter(q, { domain, tag, exam })) continue;
     const r = byId.get(q.id);
     if (r) {
       if (r.due <= today) due.push({ q, r });
@@ -97,10 +99,16 @@ export function normalizeAnswer(s) {
   return String(s ?? '')
     .normalize('NFKC')
     .replace(/[\s　]/g, '')
+    .replace(/→|➡|⇒|->|>/g, '')
     .trim();
 }
 
 export function judge(q, given) {
+  if (q.format === 'multi') {
+    const want = (Array.isArray(q.answers) && q.answers.length ? q.answers : String(q.answer).split('|')).map(normalizeAnswer).sort();
+    const got = (Array.isArray(given) ? given : String(given ?? '').split('|')).map(normalizeAnswer).filter(Boolean).sort();
+    return want.length === got.length && want.every((x, i) => x === got[i]);
+  }
   if (q.format === 'input') {
     const ok = [q.answer, ...(q.accept || [])].map(normalizeAnswer);
     return ok.includes(normalizeAnswer(given));

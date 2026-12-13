@@ -4,12 +4,12 @@ import { DEFAULT_INTERVALS, todayStr, diffDays, nextReview, buildQueue, countQue
 import { DOMAINS, DOMAIN_LABEL, domainAccuracy, studySummary, topWrongTags } from './stats.js';
 import {
   validateQuestion, normalizeQuestion, questionsFromCSV, questionsFromJSON, makeBackup, isBackup,
-  mergeBundled, renderRuby, esc, FORMATS, CSV_COLUMNS,
+  mergeBundled, renderRuby, renderText, plainText, circled, answersOf, esc, FORMATS, CSV_COLUMNS,
 } from './io.js';
 
-const FORMAT_LABEL = { choice: '4択', truefalse: '正誤', input: '入力', card: 'カード' };
+const FORMAT_LABEL = { choice: '択一', multi: '二つ選ぶ', truefalse: '○×', input: '記述', card: 'カード' };
 const view = document.getElementById('view');
-const state = { session: null, filter: { domain: '', tag: '' } };
+const state = { session: null, filter: { domain: '', tag: '', exam: true } };
 
 // ---------------------------------------------------------------- 共通
 function toast(msg) {
@@ -106,11 +106,13 @@ async function renderHome() {
     <div class="card">
       <div class="row"><span>復習日が来た問題 <b>${due}</b></span><span>新しい問題 <b>${fresh}</b></span></div>
       <details ${state.filter.domain || state.filter.tag ? 'open' : ''}>
-        <summary class="muted">絞り込み${state.filter.domain || state.filter.tag ? `（${DOMAIN_LABEL[state.filter.domain] || ''} ${state.filter.tag}）` : ''}</summary>
+        <summary class="muted">絞り込み（${state.filter.exam ? '本番形式のみ' : '学習用の問題も含む'}${state.filter.domain || state.filter.tag ? `・${DOMAIN_LABEL[state.filter.domain] || ''} ${esc(state.filter.tag)}` : ''}）</summary>
         <div class="grid2" style="margin-top:8px">
           <label>領域<select id="f-domain">${domainOptions(state.filter.domain, true)}</select></label>
           <label>タグ<input id="f-tag" list="tag-list" value="${esc(state.filter.tag)}" placeholder="例: 通則2"></label>
         </div>
+        <label class="check" style="margin-top:8px"><input type="checkbox" id="f-exam" ${state.filter.exam ? 'checked' : ''}>本番と同じ形式の問題だけ出す</label>
+        <p class="muted">外すと、送り仮名の通則の項目当てや書き取り・カードなどの学習用の問題も出ます。</p>
         <datalist id="tag-list">${tags.map((t) => `<option value="${esc(t)}">`).join('')}</datalist>
       </details>
     </div>
@@ -122,6 +124,7 @@ async function renderHome() {
   `);
   $('#f-domain').addEventListener('change', (e) => { state.filter.domain = e.target.value; renderHome(); });
   $('#f-tag').addEventListener('change', (e) => { state.filter.tag = e.target.value.trim(); renderHome(); });
+  $('#f-exam').addEventListener('change', async (e) => { state.filter.exam = e.target.checked; await db.setMeta('examOnly', state.filter.exam); renderHome(); });
   $('#start').addEventListener('click', () => startSession(questions, reviews, s));
 }
 
@@ -142,14 +145,20 @@ function renderQuiz() {
   const head = `
     <div class="quiz-head"><a href="#home" class="muted">中断</a><span>${s.i + 1} / ${s.queue.length}</span><span>${DOMAIN_LABEL[q.domain]}${q.subcategory ? `・${esc(q.subcategory)}` : ''}</span></div>
     <div class="progress"><i style="width:${(s.i / s.queue.length) * 100}%"></i></div>
-    <div class="card prompt">${renderRuby(q.prompt)}</div>`;
+    <div class="card">
+      ${q.instruction ? `<div class="instruction">${renderText(q.instruction)}</div>` : ''}
+      <div class="prompt">${renderText(q.prompt)}</div>
+    </div>`;
   let body = '';
-  if (q.format === 'choice') {
-    body = `<div class="choices">${shuffle(q.choices).map((c) => `<button data-v="${esc(c)}">${renderRuby(c)}</button>`).join('')}</div>`;
+  if (q.format === 'choice' || q.format === 'multi') {
+    // 本番の問題用紙と同じく①〜④の番号を振る。並びは毎回入れ替えて、位置で覚えないようにする
+    s.order = shuffle(q.choices);
+    body = `<div class="choices">${s.order.map((c, i) => `<button data-v="${esc(c)}"><span class="num">${circled(i)}</span><span>${renderText(c)}</span></button>`).join('')}</div>`;
+    if (q.format === 'multi') body += `<div class="actions" style="margin-top:10px"><button class="primary block xl" id="multi-ok" disabled>二つ選んで答える</button></div>`;
   } else if (q.format === 'truefalse') {
     body = `<div class="tf"><button data-v="○">○</button><button data-v="×">×</button></div>`;
   } else if (q.format === 'input') {
-    body = `<form id="inp" class="actions"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="答えを入力"><button class="primary block">答える</button></form>`;
+    body = `<form id="inp" class="actions"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${q.subcategory?.includes('誤字') ? '誤→正' : '答えを入力'}"><button class="primary block">答える</button></form>`;
   } else {
     body = `<div class="actions"><button class="primary block xl" id="flip">裏を見る</button></div>`;
   }
@@ -157,6 +166,19 @@ function renderQuiz() {
 
   if (q.format === 'choice' || q.format === 'truefalse') {
     $$('[data-v]').forEach((b) => b.addEventListener('click', () => answered(q, b.dataset.v)));
+  } else if (q.format === 'multi') {
+    const need = answersOf(q).length;
+    const okBtn = $('#multi-ok');
+    okBtn.textContent = `${need}つ選んで答える`;
+    $$('[data-v]').forEach((b) => b.addEventListener('click', () => {
+      b.classList.toggle('picked');
+      okBtn.disabled = $$('[data-v].picked').length !== need;
+    }));
+    okBtn.addEventListener('click', () => {
+      const picked = $$('[data-v].picked').map((b) => b.dataset.v);
+      okBtn.parentElement.hidden = true;
+      answered(q, picked);
+    });
   } else if (q.format === 'input') {
     $('#inp').addEventListener('submit', (e) => { e.preventDefault(); answered(q, $('#ans').value); });
   } else {
@@ -168,17 +190,30 @@ function sourceLine(q) {
   return `<p class="muted">${q.needs_review ? '<span class="badge warn">要確認</span> ' : ''}${esc(q.source || '')}</p>`;
 }
 
+/** 正答の表示。択一・二つ選ぶ問題は本番と同じく番号を添える */
+function answerLabel(q) {
+  const order = state.session?.order || q.choices || [];
+  const withNum = (a) => { const i = order.indexOf(a); return `${i >= 0 ? circled(i) + ' ' : ''}${renderText(a)}`; };
+  if (q.format === 'multi') return answersOf(q).map(withNum).join('　');
+  if (q.format === 'choice') return withNum(q.answer);
+  return renderText(q.answer);
+}
+
 function answered(q, given) {
   const ok = judge(q, given);
+  const rights = q.format === 'multi' ? answersOf(q) : [q.answer];
+  const picked = Array.isArray(given) ? given : [given];
   $$('[data-v]').forEach((b) => {
     b.disabled = true;
-    if (b.dataset.v === q.answer) b.classList.add('correct');
-    else if (b.dataset.v === given) b.classList.add('wrong');
+    b.classList.toggle('picked', false);
+    if (rights.includes(b.dataset.v)) b.classList.add('correct');
+    else if (picked.includes(b.dataset.v)) b.classList.add('wrong');
   });
+  if (Array.isArray(given)) given = given.join('|');
   $('#answer-area').insertAdjacentHTML('beforeend', `
     <div class="feedback ${ok ? 'ok' : 'ng'}">
       <div class="verdict">${ok ? '○ 正解' : '× 不正解'}</div>
-      ${ok ? '' : `<p>正答: <b>${renderRuby(q.answer)}</b>${q.format === 'input' && given ? `（あなたの答え: ${esc(given)}）` : ''}</p>`}
+      ${ok ? '' : `<p>正答: <b>${answerLabel(q)}</b>${q.format === 'input' && given ? `（あなたの答え: ${esc(given)}）` : ''}</p>`}
       ${q.explanation ? `<div class="explain">${renderRuby(q.explanation)}</div>` : ''}
       ${sourceLine(q)}
     </div>
@@ -229,7 +264,7 @@ function renderResult() {
     <h1>おつかれさまでした</h1>
     <div class="card"><div class="big">${ok} / ${s.results.length}</div><div class="muted">正解（自信なしを含む）</div></div>
     <h2>間違えた問題</h2>
-    <ul class="list">${s.results.filter((r) => r.result === 'wrong').map((r) => `<li class="card"><div class="clip">${renderRuby(r.q.prompt)}</div><div>正答: ${renderRuby(r.q.answer)}</div></li>`).join('') || '<li class="muted">ありません</li>'}</ul>
+    <ul class="list">${s.results.filter((r) => r.result === 'wrong').map((r) => `<li class="card"><div class="clip">${renderText(r.q.prompt)}</div><div>正答: ${renderText(r.q.format === 'multi' ? answersOf(r.q).join('・') : r.q.answer)}</div></li>`).join('') || '<li class="muted">ありません</li>'}</ul>
     <div class="spacer"></div>
     <div class="actions"><button class="primary block xl" id="home">ホームへ</button></div>`);
   $('#home').addEventListener('click', () => { state.session = null; location.hash = '#home'; });
@@ -257,7 +292,7 @@ async function renderWeak() {
       <button class="primary block xl">登録する</button>
     </form>
     <h2>最近の登録</h2>
-    <ul class="list">${recent.map((q) => `<li class="card"><a href="#edit/${encodeURIComponent(q.id)}"><div class="clip">${renderRuby(q.prompt)}</div><div class="muted">${DOMAIN_LABEL[q.domain]}・正答 ${esc(q.answer)}</div></a></li>`).join('') || '<li class="muted">まだありません</li>'}</ul>`);
+    <ul class="list">${recent.map((q) => `<li class="card"><a href="#edit/${encodeURIComponent(q.id)}"><div class="clip">${renderRuby(plainText(q.prompt))}</div><div class="muted">${DOMAIN_LABEL[q.domain]}・正答 ${esc(q.answer)}</div></a></li>`).join('') || '<li class="muted">まだありません</li>'}</ul>`);
   $('#weak').addEventListener('submit', async (e) => {
     e.preventDefault();
     const v = (id) => $(id).value.trim();
@@ -301,7 +336,7 @@ async function renderList() {
   const hits = all
     .filter((q) => !listState.domain || q.domain === listState.domain)
     .filter((q) => !listState.review || q.needs_review)
-    .filter((q) => !kw || [q.prompt, q.answer, q.explanation, q.subcategory, ...(q.tags || []), ...(q.choices || [])].join('\n').toLowerCase().includes(kw))
+    .filter((q) => !kw || [q.instruction, q.prompt, q.answer, q.explanation, q.subcategory, ...(q.tags || []), ...(q.choices || [])].join('\n').toLowerCase().includes(kw))
     .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
   const shown = hits.slice(0, 100);
   const reviewCount = hits.filter((q) => q.needs_review).length;
@@ -319,7 +354,7 @@ async function renderList() {
     <p class="muted">${hits.length}件${hits.length > shown.length ? `（先頭${shown.length}件を表示）` : ''}</p>
     <ul class="list">${shown.map((q) => `
       <li class="card"><a href="#edit/${encodeURIComponent(q.id)}">
-        <div class="clip">${renderRuby(q.prompt)}</div>
+        <div class="clip">${renderRuby(plainText(q.prompt))}</div>
         <div class="row muted"><span>${DOMAIN_LABEL[q.domain]}</span><span>${FORMAT_LABEL[q.format]}</span><span>${esc(q.subcategory || '')}</span>${q.needs_review ? '<span class="badge warn">要確認</span>' : ''}</div>
       </a></li>`).join('')}</ul>`);
   $('#kw').addEventListener('change', (e) => { listState.kw = e.target.value; renderList(); });
@@ -348,9 +383,10 @@ async function renderEdit(id) {
         <label>形式<select id="e-format">${FORMATS.map((f) => `<option value="${f}" ${f === q.format ? 'selected' : ''}>${FORMAT_LABEL[f]}</option>`).join('')}</select></label>
       </div>
       <label>小分類<input id="e-sub" value="${esc(q.subcategory)}" placeholder="例: 送り仮名・通則2"></label>
-      <label>問題文（ルビは ｜漢字《かんじ》）<textarea id="e-prompt" required>${esc(q.prompt)}</textarea></label>
-      <label>選択肢（1行に1つ。4択のとき）<textarea id="e-choices">${lines(q.choices)}</textarea></label>
-      <label>正答（正誤は ○ か ×）<input id="e-answer" value="${esc(q.answer)}" required></label>
+      <label>設問の指示文（本番の「〜番号で答えてください。」にあたる文。空なら学習用の問題として扱う）<textarea id="e-inst">${esc(q.instruction || '')}</textarea></label>
+      <label>問題文（ルビは ｜漢字《かんじ》、傍線部は [[語]]、空欄は （　））<textarea id="e-prompt" required>${esc(q.prompt)}</textarea></label>
+      <label>選択肢（1行に1つ。択一・二つ選ぶ問題のとき）<textarea id="e-choices">${lines(q.choices)}</textarea></label>
+      <label>正答（○×は ○ か ×。二つ選ぶ問題は「|」で区切る）<input id="e-answer" value="${esc(q.answer)}" required></label>
       <label>別解（入力問題で正解にする表記。1行に1つ）<textarea id="e-accept">${lines(q.accept)}</textarea></label>
       <label>解説<textarea id="e-exp">${esc(q.explanation)}</textarea></label>
       <label>出典<input id="e-src" value="${esc(q.source)}"></label>
@@ -367,6 +403,7 @@ async function renderEdit(id) {
       ...q,
       domain: $('#e-domain').value,
       format: $('#e-format').value,
+      instruction: $('#e-inst').value.trim(),
       subcategory: $('#e-sub').value.trim(),
       prompt: $('#e-prompt').value.trim(),
       choices: splitLines($('#e-choices').value),
@@ -379,7 +416,8 @@ async function renderEdit(id) {
       edited: true,
       updated_at: new Date().toISOString(),
     };
-    if (next.format !== 'choice') next.choices = [];
+    if (next.format !== 'choice' && next.format !== 'multi') next.choices = [];
+    next.answers = next.format === 'multi' ? answersOf({ answer: next.answer }) : undefined;
     const errs = validateQuestion(next);
     if (errs.length) { $('#e-err').textContent = errs.join(' / '); return; }
     await db.put('questions', next);
@@ -528,5 +566,6 @@ window.addEventListener('hashchange', route);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch((e) => console.warn(e));
   if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
   await syncBundled();
+  state.filter.exam = await db.getMeta('examOnly', true);
   route();
 })();
