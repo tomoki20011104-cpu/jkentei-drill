@@ -1,6 +1,7 @@
 // 画面と操作。ハッシュ（#home など）で画面を切り替える1ページのアプリ。
 import * as db from './db.js';
-import { DEFAULT_INTERVALS, todayStr, diffDays, nextReview, buildQueue, countQueue, judge } from './srs.js';
+import { DEFAULT_INTERVALS, todayStr, diffDays, nextReview, buildQueue, buildPractice, countQueue, judge } from './srs.js';
+import { TEXTS, TEXT_CATEGORIES, findText, textsForQuestion, matchesRelated } from './texts.js';
 import { DOMAINS, DOMAIN_LABEL, domainAccuracy, studySummary, topWrongTags } from './stats.js';
 import {
   validateQuestion, normalizeQuestion, questionsFromCSV, questionsFromJSON, makeBackup, isBackup,
@@ -264,10 +265,76 @@ function renderResult() {
     <h1>おつかれさまでした</h1>
     <div class="card"><div class="big">${ok} / ${s.results.length}</div><div class="muted">正解（自信なしを含む）</div></div>
     <h2>間違えた問題</h2>
-    <ul class="list">${s.results.filter((r) => r.result === 'wrong').map((r) => `<li class="card"><div class="clip">${renderText(r.q.prompt)}</div><div>正答: ${renderText(r.q.format === 'multi' ? answersOf(r.q).join('・') : r.q.answer)}</div></li>`).join('') || '<li class="muted">ありません</li>'}</ul>
+    <ul class="list">${s.results.filter((r) => r.result === 'wrong').map((r) => `<li class="card"><div class="clip">${renderText(r.q.prompt)}</div><div>正答: ${renderText(r.q.format === 'multi' ? answersOf(r.q).join('・') : r.q.answer)}</div>${textLinks(r.q)}</li>`).join('') || '<li class="muted">ありません</li>'}</ul>
     <div class="spacer"></div>
     <div class="actions"><button class="primary block xl" id="home">ホームへ</button></div>`);
   $('#home').addEventListener('click', () => { state.session = null; location.hash = '#home'; });
+}
+
+/** 間違えた問題から、読むとよいテキストへのリンク */
+function textLinks(q) {
+  const ts = textsForQuestion(q).slice(0, 2);
+  return ts.length ? `<div class="muted">テキストで確認: ${ts.map((t) => `<a href="#text/${t.id}">${esc(t.title)}</a>`).join('、')}</div>` : '';
+}
+
+// ---------------------------------------------------------------- テキスト（解説）
+async function renderTexts() {
+  h(`
+    <h1>テキスト</h1>
+    <p class="muted">検定の前提や用語を、公的資料に沿って解説します。オフラインでも読めます。初めての人は上から順に。</p>
+    ${TEXT_CATEGORIES.map((c) => `
+      <h2>${esc(c.label)}</h2>
+      <ul class="list">${TEXTS.filter((t) => t.cat === c.id).map((t) => `
+        <li class="card"><a href="#text/${t.id}"><div class="text-title">${esc(t.title)}</div><div class="muted">${esc(t.lead)}</div></a></li>`).join('')}
+      </ul>`).join('')}`);
+}
+
+async function renderArticle(id) {
+  const t = findText(id);
+  if (!t) { location.hash = '#text'; return; }
+  const [questions, reviews, s] = await Promise.all([db.getAll('questions'), db.getAll('reviews'), settings()]);
+  const rels = t.related.map((rel) => {
+    const hits = questions.filter((q) => !q.archived && matchesRelated(q, rel));
+    return { rel, all: hits.length, exam: hits.filter((q) => q.instruction || q.origin === 'weaknote').length };
+  });
+  const i = TEXTS.indexOf(t);
+  const prev = TEXTS[i - 1];
+  const next = TEXTS[i + 1];
+  h(`
+    <div class="quiz-head"><a href="#text" class="muted">‹ テキスト一覧</a><span>${esc(TEXT_CATEGORIES.find((c) => c.id === t.cat)?.label || '')}</span></div>
+    <h1>${esc(t.title)}</h1>
+    <p class="muted">${esc(t.lead)}</p>
+    <article class="card text-body">${t.body}</article>
+    ${rels.length ? `
+      <div class="card">
+        <h2>関連する問題を解く</h2>
+        ${rels.map((r, k) => `
+          <div class="rel">
+            <div>${esc(r.rel.label)} <span class="muted">${r.all}問</span></div>
+            <div class="row">
+              ${r.exam ? `<button class="primary" data-k="${k}" data-exam="1">本番形式（${r.exam}問）</button>` : ''}
+              ${r.all > r.exam ? `<button data-k="${k}" data-exam="">${r.exam ? '学習用も含む' : '解く'}（${r.all}問）</button>` : ''}
+              ${r.all ? '' : '<span class="muted">まだ問題がありません（AI作成の問題はデータ画面から取り込めます）</span>'}
+            </div>
+          </div>`).join('')}
+        <p class="muted">1回に${s.perSession}問ずつ出します。復習日が来た問題と新しい問題を先に出します。</p>
+      </div>` : ''}
+    <div class="card">
+      <h2>出典</h2>
+      <ul class="sources">${t.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join('')}</ul>
+      <p class="muted">2026年12月13日に確認。出典を開くには通信が必要です。</p>
+    </div>
+    <div class="row text-nav">
+      ${prev ? `<a class="btn" href="#text/${prev.id}">‹ ${esc(prev.title)}</a>` : ''}
+      ${next ? `<a class="btn" href="#text/${next.id}">${esc(next.title)} ›</a>` : ''}
+    </div>`);
+  $$('[data-k]').forEach((b) => b.addEventListener('click', () => {
+    const rel = t.related[Number(b.dataset.k)];
+    const queue = buildPractice(questions, reviews, todayStr(), (q) => matchesRelated(q, rel), { limit: s.perSession, exam: !!b.dataset.exam, shuffle });
+    if (!queue.length) return toast('出題できる問題がありません');
+    state.session = { queue, i: 0, results: [], reviews: new Map(reviews.map((x) => [x.questionId, x])), intervals: s.intervals };
+    location.hash = '#quiz';
+  }));
 }
 
 // ---------------------------------------------------------------- 弱点ノート（F2）
@@ -548,6 +615,7 @@ async function route() {
   if (name !== 'quiz' && state.session && state.session.i >= state.session.queue.length) state.session = null;
   try {
     if (name === 'quiz') renderQuiz();
+    else if (name === 'text') await (arg ? renderArticle(decodeURIComponent(arg)) : renderTexts());
     else if (name === 'weak') await renderWeak();
     else if (name === 'list') await renderList();
     else if (name === 'edit') await renderEdit(decodeURIComponent(arg || 'new'));
