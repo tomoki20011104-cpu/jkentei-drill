@@ -20,7 +20,8 @@ p { margin: 4px 0; line-height: 1.6; overflow-wrap: anywhere; }
 .spacer { flex: 1; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
 .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+label, .grid2 > * { min-width: 0; }
 .big { font-size: 2rem; font-weight: 700; }
 .badge { display: inline-block; font-size: .75rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
 .badge.warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
@@ -34,10 +35,10 @@ button:disabled { opacity: .5; }
 .actions { display: flex; flex-direction: column; gap: 10px; }
 
 label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; color: var(--muted); }
-input, select, textarea { font: inherit; font-size: 16px; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 44px; }
+input, select, textarea { width: 100%; min-width: 0; font: inherit; font-size: 16px; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 44px; }
 textarea { min-height: 72px; resize: vertical; }
 label.check { flex-direction: row; align-items: center; gap: 8px; color: var(--fg); }
-label.check input { min-height: auto; width: 20px; height: 20px; }
+label.check input { flex: none; min-height: auto; width: 20px; height: 20px; }
 
 /* 出題 */
 .quiz-head { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: .9rem; }
