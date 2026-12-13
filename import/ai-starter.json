@@ -1,0 +1,1523 @@
+{
+ "name": "AI作成の想定問題（要確認）",
+ "questions": [
+  {
+   "accept": [],
+   "choices": [
+    "おります",
+    "いらっしゃいます",
+    "おられます",
+    "お出かけです"
+   ],
+   "id": "ai-keigo-1",
+   "domain": "keigo",
+   "subcategory": "謙譲語・社外への言及",
+   "format": "choice",
+   "prompt": "（取引先からの電話に）「あいにく部長の田中は、ただいま席を外して（　）。」",
+   "answer": "おります",
+   "explanation": "社外の人に対して自社の人の動作を述べるときは、尊敬語を使わず謙譲語（丁重語）を使う。「おる」は謙譲語Ⅱ（丁重語）。",
+   "tags": [
+    "ウチとソト"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:00.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "お書きになった",
+    "お書きになられた",
+    "お書きした",
+    "書かれられた"
+   ],
+   "id": "ai-keigo-2",
+   "domain": "keigo",
+   "subcategory": "二重敬語",
+   "format": "choice",
+   "prompt": "「先生が（　）論文を拝読しました。」",
+   "answer": "お書きになった",
+   "explanation": "「お書きになられた」は「お〜になる」と「れる」を重ねた二重敬語。「お書きした」は謙譲語なので先生の動作には使えない。",
+   "tags": [
+    "二重敬語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:01.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [],
+   "id": "ai-keigo-3",
+   "domain": "keigo",
+   "subcategory": "二重敬語",
+   "format": "truefalse",
+   "prompt": "「資料はもうご覧になられましたか。」は適切な敬語である。",
+   "answer": "×",
+   "explanation": "「ご覧になる」（尊敬語）に「れる」を重ねた二重敬語。「ご覧になりましたか」が適切。",
+   "tags": [
+    "二重敬語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:02.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [],
+   "id": "ai-keigo-4",
+   "domain": "keigo",
+   "subcategory": "二重敬語",
+   "format": "truefalse",
+   "prompt": "「社長がおっしゃられたとおりです。」は適切な敬語である。",
+   "answer": "×",
+   "explanation": "「おっしゃる」（尊敬語）に「れる」を重ねた二重敬語。「おっしゃったとおり」が適切。",
+   "tags": [
+    "二重敬語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:03.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "お尋ね",
+    "お伺い",
+    "伺って",
+    "拝聴して"
+   ],
+   "id": "ai-keigo-5",
+   "domain": "keigo",
+   "subcategory": "尊敬語と謙譲語の混同",
+   "format": "choice",
+   "prompt": "（客に対して）「ご不明な点は、受付で（　）ください。」",
+   "answer": "お尋ね",
+   "explanation": "「伺う」は謙譲語Ⅰで、自分側の動作に使う。客の動作には尊敬語の形「お尋ねください」を使う。",
+   "tags": [
+    "尊敬語と謙譲語の混同"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:04.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "伺います",
+    "いらっしゃいます",
+    "お越しになります",
+    "参られます"
+   ],
+   "id": "ai-keigo-6",
+   "domain": "keigo",
+   "subcategory": "謙譲語Ⅰ",
+   "format": "choice",
+   "prompt": "「明日の午後、私がそちらへ（　）。」",
+   "answer": "伺います",
+   "explanation": "自分が相手のところへ行くので謙譲語Ⅰ「伺う」。「いらっしゃる」「お越しになる」は尊敬語。「参られる」は謙譲語に尊敬の「れる」を付けた誤り。",
+   "tags": [
+    "謙譲語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:05.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "謙譲語Ⅱ（丁重語）",
+    "謙譲語Ⅰ",
+    "尊敬語",
+    "美化語"
+   ],
+   "id": "ai-keigo-7",
+   "domain": "keigo",
+   "subcategory": "敬語の5分類",
+   "format": "choice",
+   "prompt": "「参る」（例:「明日、大阪へ参ります」）は、敬語の5分類のどれに当たる？",
+   "answer": "謙譲語Ⅱ（丁重語）",
+   "explanation": "敬語は尊敬語・謙譲語Ⅰ・謙譲語Ⅱ（丁重語）・丁寧語・美化語の5つに分けられる。「参る」「申す」「いたす」「おる」は、聞き手に対して丁重に述べる謙譲語Ⅱ。",
+   "tags": [
+    "敬語の5分類"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:06.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "謙譲語Ⅰ",
+    "謙譲語Ⅱ（丁重語）",
+    "尊敬語",
+    "丁寧語"
+   ],
+   "id": "ai-keigo-8",
+   "domain": "keigo",
+   "subcategory": "敬語の5分類",
+   "format": "choice",
+   "prompt": "「（先生のお宅に）伺う」の「伺う」は、敬語の5分類のどれに当たる？",
+   "answer": "謙譲語Ⅰ",
+   "explanation": "謙譲語Ⅰは、自分側から向かう先の人物（ここでは先生）を立てる。",
+   "tags": [
+    "敬語の5分類"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:07.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "美化語",
+    "尊敬語",
+    "謙譲語Ⅰ",
+    "丁寧語"
+   ],
+   "id": "ai-keigo-9",
+   "domain": "keigo",
+   "subcategory": "敬語の5分類",
+   "format": "choice",
+   "prompt": "「お酒」「お料理」の「お」は、敬語の5分類のどれに当たる？",
+   "answer": "美化語",
+   "explanation": "特定の人物を立てるのではなく、物事を美化して述べる「お」は美化語。",
+   "tags": [
+    "敬語の5分類"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:08.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "申しました",
+    "おっしゃいました",
+    "申されました",
+    "言われました"
+   ],
+   "id": "ai-keigo-10",
+   "domain": "keigo",
+   "subcategory": "謙譲語・社外への言及",
+   "format": "choice",
+   "prompt": "（社外の人に）「その件につきましては、弊社の社長が先日（　）とおりでございます。」",
+   "answer": "申しました",
+   "explanation": "自社の社長の発言を社外の人に伝えるので、尊敬語は使わない。「申される」は謙譲語に尊敬の「れる」を付けた誤り。",
+   "tags": [
+    "ウチとソト"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:09.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "召し上がって",
+    "いただいて",
+    "頂戴して",
+    "参って"
+   ],
+   "id": "ai-keigo-11",
+   "domain": "keigo",
+   "subcategory": "尊敬語",
+   "format": "choice",
+   "prompt": "「どうぞ、冷めないうちに（　）ください。」",
+   "answer": "召し上がって",
+   "explanation": "相手が食べる動作なので尊敬語「召し上がる」。「いただく」「頂戴する」は謙譲語。",
+   "tags": [
+    "尊敬語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:10.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "起きられ",
+    "起きれ",
+    "起きさせ"
+   ],
+   "id": "ai-bunpo-1",
+   "domain": "bunpo",
+   "subcategory": "ら抜き言葉",
+   "format": "choice",
+   "prompt": "「明日の朝は六時に（　）ますか。」（規範的な形を選ぶ）",
+   "answer": "起きられ",
+   "explanation": "上一段動詞「起きる」の可能形は「起きられる」。「起きれる」はいわゆる「ら抜き言葉」で、規範的な形ではない。",
+   "tags": [
+    "ら抜き言葉"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:11.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "せ",
+    "させ",
+    "され"
+   ],
+   "id": "ai-bunpo-2",
+   "domain": "bunpo",
+   "subcategory": "さ入れ言葉",
+   "format": "choice",
+   "prompt": "「本日は臨時に休ま（　）ていただきます。」",
+   "answer": "せ",
+   "explanation": "五段動詞「休む」の使役は「休ませる」。「休まさせて」はいわゆる「さ入れ言葉」。",
+   "tags": [
+    "さ入れ言葉"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:12.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "だり",
+    "で",
+    "だ",
+    "たり"
+   ],
+   "id": "ai-bunpo-3",
+   "domain": "bunpo",
+   "subcategory": "並立の助詞",
+   "format": "choice",
+   "prompt": "「休日は本を読ん（　）、映画を見たりして過ごした。」",
+   "answer": "だり",
+   "explanation": "「〜たり〜たり」は対にして使う。「読む」は撥音便になるので「読んだり」。",
+   "tags": [
+    "たり"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:13.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "夢にも",
+    "たぶん",
+    "きっと",
+    "ぜひ"
+   ],
+   "id": "ai-bunpo-4",
+   "domain": "bunpo",
+   "subcategory": "呼応の副詞",
+   "format": "choice",
+   "prompt": "「まさか彼が優勝するとは、（　）思わなかった。」",
+   "answer": "夢にも",
+   "explanation": "「夢にも」は打ち消しの表現と呼応する。",
+   "tags": [
+    "呼応の副詞"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:14.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "たとえ",
+    "もし",
+    "まさか",
+    "よもや"
+   ],
+   "id": "ai-bunpo-5",
+   "domain": "bunpo",
+   "subcategory": "呼応の副詞",
+   "format": "choice",
+   "prompt": "「（　）雨が降っても、試合は予定どおり行う。」",
+   "answer": "たとえ",
+   "explanation": "「たとえ」は「〜ても」「〜とも」と呼応して逆接の仮定を表す。",
+   "tags": [
+    "呼応の副詞"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:15.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "にかかわらず",
+    "にもかかわらず",
+    "にかかわって",
+    "にもまして"
+   ],
+   "id": "ai-bunpo-6",
+   "domain": "bunpo",
+   "subcategory": "慣用的な文型",
+   "format": "choice",
+   "prompt": "「年齢や経験（　）、だれでも応募できる。」",
+   "answer": "にかかわらず",
+   "explanation": "「にかかわらず」は「〜に関係なく」。「にもかかわらず」は「〜なのに」という逆接。",
+   "tags": [
+    "にかかわらず"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:16.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "された",
+    "させた",
+    "した"
+   ],
+   "id": "ai-bunpo-7",
+   "domain": "bunpo",
+   "subcategory": "受身・使役",
+   "format": "choice",
+   "prompt": "「私たちは台風のため、計画の変更を余儀なく（　）。」",
+   "answer": "された",
+   "explanation": "人が主語のときは「余儀なくされる」（受身）。台風などの原因が主語なら「余儀なくさせる」。",
+   "tags": [
+    "余儀なく"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:17.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [],
+   "id": "ai-bunpo-8",
+   "domain": "bunpo",
+   "subcategory": "主述の呼応",
+   "format": "truefalse",
+   "prompt": "「私の夢は、将来、教師になりたいです。」は主語と述語が正しく対応している。",
+   "answer": "×",
+   "explanation": "主語「夢は」に対応する述語は「〜ことです」の形にする。例:「私の夢は、将来、教師になることです。」",
+   "tags": [
+    "ねじれ文"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:18.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "深い",
+    "高い",
+    "広い",
+    "厚い"
+   ],
+   "id": "ai-goi-1",
+   "domain": "goi",
+   "subcategory": "連語",
+   "format": "choice",
+   "prompt": "「彼は日本美術に造詣が（　）。」",
+   "answer": "深い",
+   "explanation": "「造詣が深い」で、学問や芸術について深い知識と優れた理解があること。",
+   "tags": [
+    "連語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:19.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "傾け",
+    "注い",
+    "寄せ",
+    "掲げ"
+   ],
+   "id": "ai-goi-2",
+   "domain": "goi",
+   "subcategory": "連語",
+   "format": "choice",
+   "prompt": "「専門家が蘊蓄を（　）て解説する。」",
+   "answer": "傾け",
+   "explanation": "「蘊蓄を傾ける」で、持っている知識のすべてを出し尽くすこと。",
+   "tags": [
+    "連語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:20.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "挽回",
+    "返上",
+    "撤回",
+    "回収"
+   ],
+   "id": "ai-goi-3",
+   "domain": "goi",
+   "subcategory": "混同しやすい慣用表現",
+   "format": "choice",
+   "prompt": "「次の試合は名誉（　）のチャンスだ。」",
+   "answer": "挽回",
+   "explanation": "「名誉挽回」「汚名返上」が本来の組み合わせ。「汚名挽回」は混同による誤り。",
+   "tags": [
+    "混同"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:21.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "上を下への大騒ぎ",
+    "上や下への大騒ぎ",
+    "上へ下への大騒ぎ"
+   ],
+   "id": "ai-goi-4",
+   "domain": "goi",
+   "subcategory": "混同しやすい慣用表現",
+   "format": "choice",
+   "prompt": "「急な来客で、家の中は（　）だった。」に入る、正しい形の慣用句はどれ？",
+   "answer": "上を下への大騒ぎ",
+   "explanation": "「上を下へ（の大騒ぎ）」が正しい形。",
+   "tags": [
+    "混同"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:22.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "発した",
+    "達した",
+    "上った",
+    "届いた"
+   ],
+   "id": "ai-goi-5",
+   "domain": "goi",
+   "subcategory": "混同しやすい慣用表現",
+   "format": "choice",
+   "prompt": "「彼の言葉を聞いて、怒り心頭に（　）。」",
+   "answer": "発した",
+   "explanation": "「怒り心頭に発する」が本来の形。「心頭」は心の中のことで、怒りが心の中から起こるという意味。",
+   "tags": [
+    "混同"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:23.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "二の舞",
+    "二の足",
+    "二の句"
+   ],
+   "id": "ai-goi-6",
+   "domain": "goi",
+   "subcategory": "混同しやすい慣用表現",
+   "format": "choice",
+   "prompt": "「前任者の（　）を演じないよう、慎重に進める。」",
+   "answer": "二の舞",
+   "explanation": "「二の舞を演じる」で、人と同じ失敗を繰り返すこと。「二の足を踏む」はためらうこと。",
+   "tags": [
+    "混同"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:24.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "浮かされ",
+    "うなされ",
+    "冒され",
+    "ほだされ"
+   ],
+   "id": "ai-goi-7",
+   "domain": "goi",
+   "subcategory": "混同しやすい慣用表現",
+   "format": "choice",
+   "prompt": "「高熱に（　）て、うわごとを言う。」",
+   "answer": "浮かされ",
+   "explanation": "「熱に浮かされる」が本来の形。「うなされる」は悪い夢などで苦しそうな声を出すこと。",
+   "tags": [
+    "混同"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:25.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [],
+   "id": "ai-goi-8",
+   "domain": "goi",
+   "subcategory": "混同しやすい慣用表現",
+   "format": "truefalse",
+   "prompt": "「押しも押されぬ大スター」は本来の言い方である。",
+   "answer": "×",
+   "explanation": "本来は「押しも押されもしない」。「押すに押されぬ」との混交とされる。",
+   "tags": [
+    "混同"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:26.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "急進",
+    "前進",
+    "後退",
+    "停滞"
+   ],
+   "id": "ai-goi-9",
+   "domain": "goi",
+   "subcategory": "対義語",
+   "format": "choice",
+   "prompt": "「漸進」の対義語はどれ？",
+   "answer": "急進",
+   "explanation": "漸進は段階を追って少しずつ進むこと。対義語は急進。",
+   "tags": [
+    "対義語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:27.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "非凡",
+    "平凡",
+    "凡俗",
+    "尋常"
+   ],
+   "id": "ai-goi-10",
+   "domain": "goi",
+   "subcategory": "対義語",
+   "format": "choice",
+   "prompt": "「凡庸」の対義語はどれ？",
+   "answer": "非凡",
+   "explanation": "凡庸は平凡で取り柄のないこと。対義語は非凡。",
+   "tags": [
+    "対義語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:28.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "欠陥",
+    "余白",
+    "根拠",
+    "特約"
+   ],
+   "id": "ai-goi-11",
+   "domain": "goi",
+   "subcategory": "語の意味",
+   "format": "choice",
+   "prompt": "「契約書の内容に瑕疵があった。」の「瑕疵」の意味に最も近いものは？",
+   "answer": "欠陥",
+   "explanation": "瑕疵（かし）は、きず・欠点。法律では、本来あるべき品質や性能が欠けていることを指す。",
+   "tags": [
+    "硬い語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:29.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "本人の力量に比べて、役目が軽すぎること",
+    "本人の力量に比べて、役目が重すぎること",
+    "役目を果たす人数が足りないこと",
+    "役目の内容があいまいなこと"
+   ],
+   "id": "ai-imi-1",
+   "domain": "imi",
+   "subcategory": "慣用句・本来の意味",
+   "format": "choice",
+   "prompt": "「役不足」の本来の意味として適切なものはどれ？",
+   "answer": "本人の力量に比べて、役目が軽すぎること",
+   "explanation": "役不足: 本人の力量に比べて、役目が軽すぎること。力量が足りない意味で使うのは誤用で、その場合は「力不足」。",
+   "tags": [
+    "慣用句",
+    "誤用されやすい語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:30.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "遠慮したり気をつかったりする必要がなく、打ち解けられる",
+    "気を許すことができず、油断できない",
+    "気持ちが落ち着かず、そわそわする",
+    "相手に関心が持てない"
+   ],
+   "id": "ai-imi-2",
+   "domain": "imi",
+   "subcategory": "慣用句・本来の意味",
+   "format": "choice",
+   "prompt": "「気が置けない」の本来の意味として適切なものはどれ？",
+   "answer": "遠慮したり気をつかったりする必要がなく、打ち解けられる",
+   "explanation": "気が置けない: 遠慮したり気をつかったりする必要がなく、打ち解けられる。「油断できない」の意味で使うのは誤用。",
+   "tags": [
+    "慣用句",
+    "誤用されやすい語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:31.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "人に情けをかけておけば、巡り巡って自分によい報いがある",
+    "人に情けをかけて助けることは、その人のためにならない",
+    "情けをかけるかどうかは、相手を見て決めるべきだ",
+    "人の情けに頼ってばかりではいけない"
+   ],
+   "id": "ai-imi-3",
+   "domain": "imi",
+   "subcategory": "慣用句・本来の意味",
+   "format": "choice",
+   "prompt": "「情けは人のためならず」の本来の意味として適切なものはどれ？",
+   "answer": "人に情けをかけておけば、巡り巡って自分によい報いがある",
+   "explanation": "情けは人のためならず: 人に情けをかけておけば、巡り巡って自分によい報いがある。「ためにならない」と解釈するのは誤り。",
+   "tags": [
+    "慣用句",
+    "誤用されやすい語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:32.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "傾向に乗って、その勢いをいっそう増す",
+    "傾向に逆らって、その勢いを失わせる",
+    "物事を途中でやめてしまう",
+    "周囲の動きを静観する"
+   ],
+   "id": "ai-imi-4",
+   "domain": "imi",
+   "subcategory": "慣用句・本来の意味",
+   "format": "choice",
+   "prompt": "「流れに棹さす」の本来の意味として適切なものはどれ？",
+   "answer": "傾向に乗って、その勢いをいっそう増す",
+   "explanation": "流れに棹さす: 傾向に乗って、その勢いをいっそう増す。棹は舟を進めるための道具。「逆らう」の意味で使うのは誤用。",
+   "tags": [
+    "慣用句",
+    "誤用されやすい語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:33.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "一時しのぎであること",
+    "ひきょうであること",
+    "用心深いこと",
+    "けちであること"
+   ],
+   "id": "ai-imi-5",
+   "domain": "imi",
+   "subcategory": "慣用句・本来の意味",
+   "format": "choice",
+   "prompt": "「姑息」の本来の意味として適切なものはどれ？",
+   "answer": "一時しのぎであること",
+   "explanation": "姑息: 一時しのぎであること。「ひきょう」の意味で使われることが多いが、本来は「その場しのぎ」。",
+   "tags": [
+    "慣用句",
+    "誤用されやすい語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:34.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "自分の主張や考えを、広く人々に知らせて同意を求める",
+    "元気のない者に、刺激を与えて活気づける",
+    "大声で叱りつける",
+    "急いで指示を伝える"
+   ],
+   "id": "ai-imi-6",
+   "domain": "imi",
+   "subcategory": "慣用句・本来の意味",
+   "format": "choice",
+   "prompt": "「檄を飛ばす」の本来の意味として適切なものはどれ？",
+   "answer": "自分の主張や考えを、広く人々に知らせて同意を求める",
+   "explanation": "檄を飛ばす: 自分の主張や考えを、広く人々に知らせて同意を求める。「激励する」の意味で使うのは本来の用法ではない。",
+   "tags": [
+    "慣用句",
+    "誤用されやすい語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:35.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "議論や検討が十分に行われて、結論の出る段階になる",
+    "議論が行き詰まって、結論が出せない状態になる",
+    "話し合いが感情的になる",
+    "意見が多すぎてまとまらない"
+   ],
+   "id": "ai-imi-7",
+   "domain": "imi",
+   "subcategory": "慣用句・本来の意味",
+   "format": "choice",
+   "prompt": "「煮詰まる」の本来の意味として適切なものはどれ？",
+   "answer": "議論や検討が十分に行われて、結論の出る段階になる",
+   "explanation": "煮詰まる: 議論や検討が十分に行われて、結論の出る段階になる。「行き詰まる」の意味で使うのは本来の用法ではない。",
+   "tags": [
+    "慣用句",
+    "誤用されやすい語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:36.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "不義理などをしていて、その人の家に行きにくい",
+    "高級すぎたり上品すぎたりして、入りにくい",
+    "格式が高く、だれでも入れるわけではない",
+    "入り口が分かりにくい"
+   ],
+   "id": "ai-imi-8",
+   "domain": "imi",
+   "subcategory": "慣用句・本来の意味",
+   "format": "choice",
+   "prompt": "「敷居が高い」の本来の意味として適切なものはどれ？",
+   "answer": "不義理などをしていて、その人の家に行きにくい",
+   "explanation": "敷居が高い: 不義理などをしていて、その人の家に行きにくい。「高級で入りにくい」の意味で使われることが増えているが、本来は不義理・面目なさによる行きにくさ。",
+   "tags": [
+    "慣用句",
+    "誤用されやすい語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:37.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "だれもなし得なかったことを、初めて行うこと",
+    "豪快で大胆な様子",
+    "型破りで常識外れな様子",
+    "荒々しく乱暴な様子"
+   ],
+   "id": "ai-imi-9",
+   "domain": "imi",
+   "subcategory": "慣用句・本来の意味",
+   "format": "choice",
+   "prompt": "「破天荒」の本来の意味として適切なものはどれ？",
+   "answer": "だれもなし得なかったことを、初めて行うこと",
+   "explanation": "破天荒: だれもなし得なかったことを、初めて行うこと。「豪快で大胆」の意味で使われることが多いが、本来は「前代未聞」に近い。",
+   "tags": [
+    "慣用句",
+    "誤用されやすい語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:38.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "失望して、ぼんやりとしている様子",
+    "腹を立てている様子",
+    "平然としている様子",
+    "堂々としている様子"
+   ],
+   "id": "ai-imi-10",
+   "domain": "imi",
+   "subcategory": "慣用句・本来の意味",
+   "format": "choice",
+   "prompt": "「憮然」の本来の意味として適切なものはどれ？",
+   "answer": "失望して、ぼんやりとしている様子",
+   "explanation": "憮然: 失望して、ぼんやりとしている様子。「腹を立てている」の意味で使われることが多いが、本来は失望・落胆の様子。",
+   "tags": [
+    "慣用句",
+    "誤用されやすい語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:39.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "道徳的・宗教的・政治的な信念に基づいて、正しいと信じて行う犯罪（またはその人）",
+    "悪いことだと分かっていながら行う犯罪（またはその人）",
+    "証拠がそろっていて犯行が確実な犯人",
+    "同じ犯罪を繰り返す人"
+   ],
+   "id": "ai-imi-11",
+   "domain": "imi",
+   "subcategory": "慣用句・本来の意味",
+   "format": "choice",
+   "prompt": "「確信犯」の本来の意味として適切なものはどれ？",
+   "answer": "道徳的・宗教的・政治的な信念に基づいて、正しいと信じて行う犯罪（またはその人）",
+   "explanation": "確信犯: 道徳的・宗教的・政治的な信念に基づいて、正しいと信じて行う犯罪（またはその人）。「悪いと分かっていてやる」の意味で使うのは本来の用法ではない。",
+   "tags": [
+    "慣用句",
+    "誤用されやすい語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:40.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "他人の誤った言行も、自分の修養の助けとなること",
+    "他人の優れた言行を手本にすること",
+    "自分には関係のない出来事",
+    "他人の成功をうらやむこと"
+   ],
+   "id": "ai-imi-12",
+   "domain": "imi",
+   "subcategory": "慣用句・本来の意味",
+   "format": "choice",
+   "prompt": "「他山の石」の本来の意味として適切なものはどれ？",
+   "answer": "他人の誤った言行も、自分の修養の助けとなること",
+   "explanation": "他山の石: 他人の誤った言行も、自分の修養の助けとなること。目上の人の立派な言行を見習う意味で使うのは誤用。",
+   "tags": [
+    "慣用句",
+    "誤用されやすい語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:41.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "晩秋から初冬にかけての、穏やかで暖かい晴天",
+    "春先の、穏やかで暖かい晴天",
+    "春の終わりの、汗ばむほどの晴天",
+    "梅雨の合間の晴天"
+   ],
+   "id": "ai-imi-13",
+   "domain": "imi",
+   "subcategory": "慣用句・本来の意味",
+   "format": "choice",
+   "prompt": "「小春日和」の本来の意味として適切なものはどれ？",
+   "answer": "晩秋から初冬にかけての、穏やかで暖かい晴天",
+   "explanation": "小春日和: 晩秋から初冬にかけての、穏やかで暖かい晴天。「小春」は陰暦十月の異称。",
+   "tags": [
+    "慣用句",
+    "誤用されやすい語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:42.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "惜しいと思うものを、思い切って手放したり省略したりすること",
+    "不必要なものを切り捨てること",
+    "内容を短くまとめること",
+    "分け隔てなく愛すること"
+   ],
+   "id": "ai-imi-14",
+   "domain": "imi",
+   "subcategory": "慣用句・本来の意味",
+   "format": "choice",
+   "prompt": "「割愛」の本来の意味として適切なものはどれ？",
+   "answer": "惜しいと思うものを、思い切って手放したり省略したりすること",
+   "explanation": "割愛: 惜しいと思うものを、思い切って手放したり省略したりすること。単に「不要なものを省く」意味で使うのは本来の用法ではない。",
+   "tags": [
+    "慣用句",
+    "誤用されやすい語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:43.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "こらえきれず、思わず笑い出すこと",
+    "笑いも出ないくらいあきれること",
+    "相手を見下して冷ややかに笑うこと",
+    "笑顔が消えること"
+   ],
+   "id": "ai-imi-15",
+   "domain": "imi",
+   "subcategory": "慣用句・本来の意味",
+   "format": "choice",
+   "prompt": "「失笑」の本来の意味として適切なものはどれ？",
+   "answer": "こらえきれず、思わず笑い出すこと",
+   "explanation": "失笑: こらえきれず、思わず笑い出すこと。「失笑を買う」は、愚かな言動で笑われること。",
+   "tags": [
+    "慣用句",
+    "誤用されやすい語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:44.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "世間を渡ってきて、ずる賢くなっていること",
+    "世の中の考えから外れていること",
+    "世間のことをよく知らないこと",
+    "世の中の流行に敏感なこと"
+   ],
+   "id": "ai-imi-16",
+   "domain": "imi",
+   "subcategory": "慣用句・本来の意味",
+   "format": "choice",
+   "prompt": "「世間ずれ」の本来の意味として適切なものはどれ？",
+   "answer": "世間を渡ってきて、ずる賢くなっていること",
+   "explanation": "世間ずれ: 世間を渡ってきて、ずる賢くなっていること。「世の中からずれている」の意味で使うのは誤用。",
+   "tags": [
+    "慣用句",
+    "誤用されやすい語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:45.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "はなぢ",
+    "はなじ"
+   ],
+   "id": "ai-hyoki-1",
+   "domain": "hyoki",
+   "subcategory": "現代仮名遣い・連濁",
+   "format": "choice",
+   "prompt": "「鼻血」の読みを現代仮名遣いで書いたものはどれ？",
+   "answer": "はなぢ",
+   "explanation": "二語の連合によって生じた「ぢ」は「ぢ」と書く（現代仮名遣い 第2の5(2)）。",
+   "tags": [
+    "現代仮名遣い"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:46.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "ちぢむ",
+    "ちじむ"
+   ],
+   "id": "ai-hyoki-2",
+   "domain": "hyoki",
+   "subcategory": "現代仮名遣い・同音の連呼",
+   "format": "choice",
+   "prompt": "「縮む」の読みを現代仮名遣いで書いたものはどれ？",
+   "answer": "ちぢむ",
+   "explanation": "同音の連呼によって生じた「ぢ」は「ぢ」と書く（現代仮名遣い 第2の5(1)）。",
+   "tags": [
+    "現代仮名遣い"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:47.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "じめん",
+    "ぢめん"
+   ],
+   "id": "ai-hyoki-3",
+   "domain": "hyoki",
+   "subcategory": "現代仮名遣い",
+   "format": "choice",
+   "prompt": "「地面」の読みを現代仮名遣いで書いたものはどれ？",
+   "answer": "じめん",
+   "explanation": "漢字の音読みでもともと濁っているものは「じ」と書く。",
+   "tags": [
+    "現代仮名遣い"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:48.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "こおり",
+    "こうり",
+    "こーり"
+   ],
+   "id": "ai-hyoki-4",
+   "domain": "hyoki",
+   "subcategory": "現代仮名遣い・オ列長音",
+   "format": "choice",
+   "prompt": "「氷」の読みを現代仮名遣いで書いたものはどれ？",
+   "answer": "こおり",
+   "explanation": "歴史的仮名遣いで「ほ」「を」と書いたオ列の長音は「お」と書く（こおり、とおい、おおやけ など）。",
+   "tags": [
+    "現代仮名遣い"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:49.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "補償",
+    "保障",
+    "保証"
+   ],
+   "id": "ai-hyoki-5",
+   "domain": "hyoki",
+   "subcategory": "同音異義語",
+   "format": "choice",
+   "prompt": "「事故の被害者に損害を（　）する。」",
+   "answer": "補償",
+   "explanation": "補償は損害を埋め合わせること。保障は地位や状態を守ること（安全保障）。保証は間違いないと請け合うこと（品質保証）。",
+   "tags": [
+    "同音異義語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:50.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "保障",
+    "補償",
+    "保証"
+   ],
+   "id": "ai-hyoki-6",
+   "domain": "hyoki",
+   "subcategory": "同音異義語",
+   "format": "choice",
+   "prompt": "「国民の生存権を（　）する。」",
+   "answer": "保障",
+   "explanation": "保障は、権利や状態が損なわれないよう守ること。",
+   "tags": [
+    "同音異義語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:51.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "追及",
+    "追求",
+    "追究"
+   ],
+   "id": "ai-hyoki-7",
+   "domain": "hyoki",
+   "subcategory": "同音異義語",
+   "format": "choice",
+   "prompt": "「事故の責任を（　）する。」",
+   "answer": "追及",
+   "explanation": "追及は責任や欠点を問い詰めること。追求は目的を追い求めること（利益の追求）。追究は学問などを深く調べ明らかにすること（真理の追究）。",
+   "tags": [
+    "同音異義語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:52.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "収拾",
+    "収集",
+    "修習"
+   ],
+   "id": "ai-hyoki-8",
+   "domain": "hyoki",
+   "subcategory": "同音異義語",
+   "format": "choice",
+   "prompt": "「混乱した事態を（　）する。」",
+   "answer": "収拾",
+   "explanation": "収拾は混乱を取りまとめて収めること。収集は寄せ集めること。",
+   "tags": [
+    "同音異義語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:53.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "対称",
+    "対象",
+    "対照"
+   ],
+   "id": "ai-hyoki-9",
+   "domain": "hyoki",
+   "subcategory": "同音異義語",
+   "format": "choice",
+   "prompt": "「この図形は左右（　）だ。」",
+   "answer": "対称",
+   "explanation": "対称は互いに釣り合っていること。対象は働きかける相手。対照は比べ合わせること・違いが際立つこと。",
+   "tags": [
+    "同音異義語"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:54.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "そうさい",
+    "そうさつ",
+    "あいさい"
+   ],
+   "id": "ai-kanji-1",
+   "domain": "kanji",
+   "subcategory": "読み",
+   "format": "choice",
+   "prompt": "「貸し借りを相殺する」の「相殺」の読みは？",
+   "answer": "そうさい",
+   "explanation": "「殺」を「さい」と読む例（減殺〔げんさい〕も同じ）。",
+   "tags": [
+    "読み"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:55.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "はんれい",
+    "ぼんれい",
+    "はんれ"
+   ],
+   "id": "ai-kanji-2",
+   "domain": "kanji",
+   "subcategory": "読み",
+   "format": "choice",
+   "prompt": "「凡例」の読みは？",
+   "answer": "はんれい",
+   "explanation": "書物の初めに、編集方針や使い方を示したもの。",
+   "tags": [
+    "読み"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:56.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "すいとう",
+    "しゅつのう",
+    "でのう"
+   ],
+   "id": "ai-kanji-3",
+   "domain": "kanji",
+   "subcategory": "読み",
+   "format": "choice",
+   "prompt": "「出納」の読みは？",
+   "answer": "すいとう",
+   "explanation": "金銭や物品の出し入れ。",
+   "tags": [
+    "読み"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:57.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "けいだい",
+    "きょうない",
+    "さかいうち"
+   ],
+   "id": "ai-kanji-4",
+   "domain": "kanji",
+   "subcategory": "読み",
+   "format": "choice",
+   "prompt": "「神社の境内」の「境内」の読みは？",
+   "answer": "けいだい",
+   "explanation": "「境」を「けい」と読む例。",
+   "tags": [
+    "読み"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:58.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "ほご",
+    "はんこ",
+    "たんこ"
+   ],
+   "id": "ai-kanji-5",
+   "domain": "kanji",
+   "subcategory": "読み",
+   "format": "choice",
+   "prompt": "「約束を反故にする」の「反故」の読みは？",
+   "answer": "ほご",
+   "explanation": "書き損じて不要になった紙。転じて、役に立たないもの・取り消すこと。",
+   "tags": [
+    "読み"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:00:59.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "ようやく",
+    "しばらく",
+    "ことごとく",
+    "おもむろに"
+   ],
+   "id": "ai-kanji-6",
+   "domain": "kanji",
+   "subcategory": "読み",
+   "format": "choice",
+   "prompt": "「漸く」の読みは？",
+   "answer": "ようやく",
+   "explanation": "「漸」は「ゼン」とも読む（漸次、漸進）。",
+   "tags": [
+    "読み"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:01:00.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [
+    "じゅんしゅ",
+    "そんしゅ",
+    "じゅんしゅう"
+   ],
+   "id": "ai-kanji-7",
+   "domain": "kanji",
+   "subcategory": "読み",
+   "format": "choice",
+   "prompt": "「法令を遵守する」の「遵守」の読みは？",
+   "answer": "じゅんしゅ",
+   "explanation": "法律や道徳などに従い、それを守ること。",
+   "tags": [
+    "読み"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:01:01.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [],
+   "id": "ai-kanji-8",
+   "domain": "kanji",
+   "subcategory": "書き取り",
+   "format": "input",
+   "prompt": "「指揮をとる」意味の「さいはいを振る」の「さいはい」を漢字で書こう。",
+   "answer": "采配",
+   "explanation": "采配（さいはい）は、昔、大将が兵を指揮するのに振った道具。",
+   "tags": [
+    "書き取り"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:01:02.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [],
+   "id": "ai-kanji-9",
+   "domain": "kanji",
+   "subcategory": "書き取り",
+   "format": "input",
+   "prompt": "「ぞうけいが深い」の「ぞうけい」を漢字で書こう。",
+   "answer": "造詣",
+   "explanation": "造詣（ぞうけい）は、学問や芸術についての深い知識や理解。",
+   "tags": [
+    "書き取り"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:01:03.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+   "accept": [],
+   "choices": [],
+   "id": "ai-kanji-10",
+   "domain": "kanji",
+   "subcategory": "熟字訓",
+   "format": "card",
+   "prompt": "「為替」の読みは？",
+   "answer": "かわせ（常用漢字表の付表の語）",
+   "explanation": "",
+   "tags": [
+    "熟字訓"
+   ],
+   "source": "AI作成（要確認）",
+   "origin": "ai",
+   "needs_review": true,
+   "created_at": "2026-12-13T00:01:04.000Z",
+   "updated_at": "2026-12-13T00:00:00.000Z"
+  }
+ ]
+}

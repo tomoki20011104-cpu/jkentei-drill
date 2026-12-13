@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "jkentei/question.schema.json",
+  "title": "日検1級ドリル 問題1件",
+  "type": "object",
+  "required": ["id", "domain", "format", "prompt", "answer"],
+  "properties": {
+    "id": { "type": "string", "description": "一意のID。告示問題は oku-、AI作成は ai-、弱点ノートは weak-、手入力は user- で始める" },
+    "domain": { "enum": ["keigo", "bunpo", "goi", "imi", "hyoki", "kanji"], "description": "領域: 敬語・文法・語彙・言葉の意味・表記・漢字" },
+    "subcategory": { "type": "string", "description": "小分類（例: 送り仮名・通則2）" },
+    "format": { "enum": ["choice", "truefalse", "input", "card"], "description": "4択・正誤・入力・カード" },
+    "prompt": { "type": "string", "description": "問題文。ルビは ｜漢字《かんじ》" },
+    "choices": { "type": "array", "items": { "type": "string" }, "description": "choice のとき2つ以上。answer を含む" },
+    "answer": { "type": "string", "description": "正答。truefalse は ○ か ×。card は裏面" },
+    "accept": { "type": "array", "items": { "type": "string" }, "description": "input で正解にする別解" },
+    "explanation": { "type": "string" },
+    "source": { "type": "string", "description": "出典（告示名と通則、テキスト名とページ など）" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "needs_review": { "type": "boolean", "description": "要確認フラグ。AIで作った問題は true。根拠資料で確かめたら false" },
+    "origin": { "enum": ["kokuji", "ai", "user", "weaknote"], "description": "告示ベース同梱・AI作成・手入力・弱点ノート" },
+    "weak": { "type": "object", "description": "弱点ノートのときの登録内容", "properties": { "my_answer": { "type": "string" }, "memo": { "type": "string" }, "book": { "type": "string" }, "page": { "type": "string" } } },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "edited": { "type": "boolean", "description": "端末で編集済み。同梱データの更新で上書きしない" },
+    "bundle_rev": { "type": "string", "description": "同梱問題の版。生成スクリプトが付ける" }
+  }
+}
